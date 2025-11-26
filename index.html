@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function processArray(array, callback) {
+    const result = [];
+    for (let element of array) {
+        result.push(callback(element));
+    }
+    return result;
+}
+
+function doubleElement(element) {
+    return element * 2;
+}
+
+function reverseElement(element) {
+    return element.toString().split("").reverse().join("");
+}
+
+console.log(processArray([1, 2, 3, 4, 5], doubleElement)); 
+
+console.log(processArray(["hello", "world"], reverseElement)); 
+    </script>
+</body>
+</html>
